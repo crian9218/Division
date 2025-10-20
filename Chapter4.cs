@@ -1,6 +1,6 @@
 using System;
 
-namespace DivisionWithTryCatch
+namespace Division
 {
     class Program
     {
