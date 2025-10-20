@@ -1,6 +1,4 @@
-using System;
-
-namespace DivisionWithTryCatch
+namespace ExceptionHandlingExample
 {
     class Program
     {
@@ -15,15 +13,15 @@ namespace DivisionWithTryCatch
             DivideStrings(input1, input2);
         }
 
-        static void DivideStrings(string strNum1, string strNum2)
+        static void DivideStrings(string num1, string num2)
         {
             try
             {
-                int num1 = int.Parse(strNum1);
-                int num2 = int.Parse(strNum2);
+                int number1 = Convert.ToInt32(num1);
+                int number2 = Convert.ToInt32(num2);
 
-                int result = num1 / num2;
-                Console.WriteLine($"Result: {result}");
+                int result = number1 / number2;
+                Console.WriteLine($"Result of division: {result}");
             }
             catch (FormatException)
             {
@@ -31,7 +29,11 @@ namespace DivisionWithTryCatch
             }
             catch (DivideByZeroException)
             {
-                Console.WriteLine("Error: Cannot divide by zero.");
+                Console.WriteLine("Error: Division by zero is not allowed.");
+            }
+            catch (OverflowException)
+            {
+                Console.WriteLine("Error: The number entered is too large or too small.");
             }
             catch (Exception ex)
             {
